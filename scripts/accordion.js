@@ -22,7 +22,7 @@ function openPanel(panel, indicator) {
 
     indicator.textContent = "–";
 
-    // start any deferred (preload="none") videos now that the panel is visible
+    // Start videos now that they're visible
     panel.querySelectorAll('video').forEach((v) => {
         if (v.paused) v.play().catch(() => {});
     });
@@ -35,7 +35,7 @@ function openPanel(panel, indicator) {
 
 function closePanel(panel, indicator) {
     panel.style.height = panel.scrollHeight + 'px';
-    panel.offsetHeight; // force reflow
+    panel.offsetHeight; // makes the browser apply the height before animating
     panel.style.height = '0px';
 
     indicator.textContent = "+";

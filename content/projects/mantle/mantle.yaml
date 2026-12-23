@@ -1,0 +1,47 @@
+name: Mantle
+teamSize: 27
+length: 9 months
+engine: Unity (C#)
+
+role:
+  engineering: Gameplay + UI Engineer
+  design: Technical Designer
+
+links:
+  steam: https://store.steampowered.com/app/3714810/Mantle/
+
+
+# ---- Where it appears ----
+
+# large, small, or hidden
+homepageCard: small
+
+# Position on the homepage, lowest first
+order: 3
+
+# live, placeholder (hidden from Google), or hidden (no card on the design homepage)
+designPage: placeholder
+
+
+# ---- Descriptions ----
+
+# Shown on the homepage card
+cardTagline: Minigame combat and dynamic narrative sequences
+
+# Shown at the top of the project page
+pageSummary: >-
+  A 2D game blending narrative sequences with minigame combat against colorful
+  supervillains. Play as the crime-fighting robot Mantle, face the price of
+  being a hero, and discover who the true villain of the story is.
+
+# Shown in Google results and link previews
+searchDescription:
+  engineering: >-
+    An MFA thesis game where you play a crime-fighting robot across dozens of
+    minigames. As one of three engineers I owned the dynamic desktop interface
+    and built a custom minigame for every enemy.
+  # TODO: placeholder, same as engineering
+  design: >-
+    An MFA thesis game where you play a crime-fighting robot across dozens of
+    minigames. As one of three engineers I owned the dynamic desktop interface
+    and built a custom minigame for every enemy.

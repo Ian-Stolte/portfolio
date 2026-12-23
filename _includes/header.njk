@@ -1,0 +1,21 @@
+{%- set version = version or "engineering" %}
+{%- set isFull = header == "full" %}
+    <header id="header"{% if not isFull %} class="compact"{% endif %}>
+        <div id="title-wrapper">
+            <span id="header-title"><a href="{{ site[version].homepageUrl }}">{{ site.name }}</a></span>
+            <span id="header-subtitle">{{ site[version].jobTitle }}</span>
+        </div>
+        <nav id="right-header" aria-label="Profiles and résumé">
+            {%- for link in site.headerLinks %}
+            <a href="{{ link.url[version] or link.url }}"><img src="/images/icons/{{ link.icon }}" alt="{{ link.name }} icon" class="header-icon">{% if isFull %}<span class="header-icon-desc">{{ link.name }}</span>{% endif %}</a>
+            {%- endfor %}
+        </nav>
+        <div id="dropdown">
+            <img src="/images/icons/Hamburger.png" alt="Dropdown Icon" id="dropdown-top">
+            <nav id="dropdown-menu" aria-label="Menu">
+                {%- for link in site.headerLinks %}
+                <a href="{{ link.url[version] or link.url }}">{{ link.name }}</a>
+                {%- endfor %}
+            </nav>
+        </div>
+    </header>

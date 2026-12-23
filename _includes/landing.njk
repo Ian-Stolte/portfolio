@@ -1,0 +1,77 @@
+---
+layout: base.njk
+header: full
+bodyClass: has-bg
+scripts: [dropdown, reveal]
+eleventyComputed:
+  title: "{{ site.name }} | {{ site[version].jobTitle }}"
+  description: "{{ site[version].searchDescription | safe }}"
+---
+{%- from "project-card.njk" import projectCard %}
+{%- set landingProjects = collections["landing_" ~ version] %}
+    <script>document.documentElement.classList.add('reveal');</script>
+    <div id="content">
+{%- for p in landingProjects %}
+{%- if p.data.homepageCard == "large" %}
+{%- set engine = p.data.engine | engineIcon %}
+{%- set sidebar = p.data.sidebar[version] %}
+        <div class="hero-card">
+            <div class="hero-card-main">
+                <a href="{{ p.url | replace('.html', '') }}">
+                    <img src="/images/{{ p.data.project }}/cover.png" alt="{{ p.data.name }} cover">
+                </a>
+                <div class="hero-card-bg">
+                    <div class="game-card-details">
+                        <h1>{{ p.data.name }}</h1>
+                        <p style="margin-bottom: 20px;"><i>{{ p.data.cardTagline }}</i></p>
+                        <p><b>Role</b>: {{ p.data.role[version] }}</p>
+                        <p><b>Team Size</b>: {{ p.data.teamSize }}</p>
+                    </div>
+                </div>
+            </div>
+{%- if sidebar %}
+            <aside class="hero-aside">
+{%- if engine %}
+                <img class="hero-aside-engine" src="{{ engine.src }}" alt="Built in {{ engine.name }}">
+{%- endif %}
+                <h2>Project Details:</h2>
+{%- for heading, text in sidebar %}
+                <h3>{{ heading }}</h3>
+                <p class="hero-aside-text">
+                    {{ text }}
+                </p>
+{%- endfor %}
+            </aside>
+{%- endif %}
+        </div>
+        <div class="featured-card">
+{{ projectCard(p, version) }}
+        </div>
+{%- endif %}
+{%- endfor %}
+
+        <div class="card-grid">
+{%- for p in landingProjects %}
+{%- if p.data.homepageCard == "small" %}
+{{ projectCard(p, version) }}
+{%- endif %}
+{%- endfor %}
+        </div>
+
+        <div id="aboutme">
+            <div id="aboutme-inner">
+                <h1>About Me</h1>
+                <hr>
+                <div id="aboutme-content">
+                    <img src="/images/headshot.jpg" alt="Photo of Ian">
+                    <div>
+{%- for para in site[version].aboutMe.split("\n") %}
+                        <p>
+                            {{ para }}
+                        </p>
+{%- endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

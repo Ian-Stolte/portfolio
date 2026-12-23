@@ -2,5 +2,19 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "_site",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/engineering", "destination": "/", "permanent": false },
+
+    { "source": "/venture", "destination": "/engineering/venture", "permanent": true },
+    { "source": "/venture.html", "destination": "/engineering/venture", "permanent": true },
+    { "source": "/blue", "destination": "/engineering/blue", "permanent": true },
+    { "source": "/blue.html", "destination": "/engineering/blue", "permanent": true },
+    { "source": "/mantle", "destination": "/engineering/mantle", "permanent": true },
+    { "source": "/mantle.html", "destination": "/engineering/mantle", "permanent": true },
+    { "source": "/flower-defense", "destination": "/engineering/flower-defense", "permanent": true },
+    { "source": "/flower-defense.html", "destination": "/engineering/flower-defense", "permanent": true },
+    { "source": "/magician", "destination": "/", "permanent": false },
+    { "source": "/magician.html", "destination": "/", "permanent": false }
+  ]
 }

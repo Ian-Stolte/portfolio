@@ -1,0 +1,68 @@
+---
+layout: base.njk
+title: Art | Ian Stolte
+description: >-
+  2D illustration and character design in Krita, plus 3D modeling and
+  animation in Blender — work by Ian Stolte.
+header: compact
+permalink: /art.html
+extraStyles: /art/art.css
+scripts: [dropdown, reveal]
+ogImage: /art/images/TLM_KeyArt.png
+---
+{%- macro tile(id, p, im, view, eager=false) -%}
+{%- set style = p.css[view] if p.css else none -%}
+            <div class="art-image"{% if style %} style="{{ style }}"{% endif %}>
+                {%- if p.video %}
+                <video class="lazy-video" autoplay loop muted playsinline{% if p.poster %} poster="{{ p.poster }}"{% endif %} preload="none" data-src="{{ p.src }}" data-group="{{ id }}" data-caption="{{ p.caption }}"></video>
+                {%- else %}
+                <img src="{{ im.src }}" srcset="{{ im.srcset }}" sizes="(min-width: 1001px) 640px, (min-width: 601px) 47vw, 94vw" width="{{ im.w }}" height="{{ im.h }}" alt="{{ p.alt }}" loading="{{ 'eager' if eager else 'lazy' }}" decoding="async" data-group="{{ id }}" data-caption="{{ p.caption }}" data-full="{{ im.full }}">
+                {%- endif %}
+                {%- if p.label %}
+                <div class="image-label">{{ p.label }}</div>
+                {%- endif %}
+            </div>
+{%- endmacro -%}
+{%- set imgs = pieces | galleryImages %}
+    <script>document.documentElement.classList.add('reveal');</script>
+    <div id="content">
+        <div style="padding: 120px 0px 0px;"></div>
+{%- for section in sections %}
+{%- set toolClass = "tool-" ~ (section.tool.name | lower) %}
+
+        <div class="section-heading"{% if not loop.first %} style="margin-top: 90px;"{% endif %}>
+            <div class="section-header">
+                <p>{{ section.heading }}</p>
+                <div class="section-tag">
+                    <img src="/art/images/{{ section.tool.icon }}" alt="{{ section.tool.name }} Icon"> <span>{{ section.tool.name }}</span>
+                </div>
+            </div>
+            <hr class="section-line"{% if loop.first %} style="margin-bottom: 30px;"{% endif %}>
+        </div>
+
+        <div class="art-gallery art-gallery-desktop {{ toolClass }}">
+        {%- for column in section.desktop %}
+            <div class="art-column">
+            {%- for id in column %}
+{{ tile(id, pieces[id], imgs[id], "desktop", loop.first) }}
+            {%- endfor %}
+            </div>
+        {%- endfor %}
+        </div>
+
+        <div class="art-gallery art-gallery-mobile {{ toolClass }}">
+        {%- for id in section.mobile %}
+{{ tile(id, pieces[id], imgs[id], "mobile", loop.index <= 2) }}
+        {%- endfor %}
+        </div>
+{%- endfor %}
+
+        <div style="margin-bottom: 30px"></div>
+    </div>
+
+    <!-- Must stay outside #content, whose animation would stop it covering the screen -->
+    <div id="lightbox"></div>
+
+    <script id="lightbox-shots" type="application/json">{{ (pieces | lightboxShots | dump | replace("</", "<\\/")) | safe }}</script>
+
+    <script src="/art/art-gallery.js"></script>

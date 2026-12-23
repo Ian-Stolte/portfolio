@@ -1,14 +1,10 @@
-/* ============================================================
-   HOME  —  hero, project grid, "About Me" aboutme
-   ============================================================ */
+/* Homepages: large card, project grid, About Me */
 
-/* Page load-in (see the shared @keyframes in base.css). #content is also the
-   art page's top-level wrapper, so this covers both. */
 #content {
     animation: page-fade-in 0.7s ease both;
 }
 
-/* ---- Hero (featured project) ---- */
+/* ---- Large card ---- */
 
 .hero-card {
     width: 80%;
@@ -37,11 +33,6 @@
     padding-bottom: 20px;
     position: relative;
 }
-
-/* "View on Steam" reuses .itch-button / .itch-button-small (css/project.css)
-   verbatim, so it's pixel-identical to the project page's link. Those rules
-   are `position: absolute`, anchored to the nearest positioned ancestor —
-   .project-info there, .hero-card-bg here (hence `position: relative` above). */
 
 .hero-card p {
     color: var(--text-muted);
@@ -151,19 +142,6 @@
     display: inline-block;
 }
 
-.image-label {
-    position: absolute;
-    top: 0;
-    right: 0;
-    background: var(--scrim);
-    z-index: 1;
-    font-size: 19px;
-    font-weight: bold;
-    padding: 4px 6px;
-    color: var(--text-bright);
-    border: 1px solid var(--text-bright);
-}
-
 .game-card h1 {
     text-align: center;
     font-weight: bold;
@@ -191,12 +169,8 @@
     margin: 5px 30px 0 30px;
 }
 
-/* ---- Scroll reveal: elements start faded + nudged down and rise into place as
-   they enter the viewport (and fade back out as they leave). Gated on `.reveal`
-   (added by an inline <script> in index.html before paint) so everything stays
-   visible if JS is off. scripts/reveal.js toggles `.is-visible`. ---- */
+/* ---- Fade in on scroll (see scripts/reveal.js) ---- */
 
-/* Project cards — a quick pop as they edge in. */
 .reveal .game-card {
     opacity: 0;
     transform: translateY(28px);
@@ -208,8 +182,6 @@
     transform: none;
 }
 
-/* About Me — its own beat: triggers later (see reveal.js) and settles in
-   slower, from further, with a slight scale. */
 .reveal #aboutme {
     opacity: 0;
     transform: translateY(28px);
@@ -233,7 +205,7 @@
 }
 
 
-/* ---- "About Me" ---- */
+/* ---- About Me ---- */
 
 #aboutme {
     margin-top: 50px;
@@ -286,13 +258,10 @@
 }
 
 
-/* ---- Single-column mode: one column, stacked aboutme, and the hero collapses
-   to look like a grid card. Kicks in at the same width the grid snaps from
-   1 column to 2+. ---- */
+/* ---- Small screens ---- */
 @media (max-width: 1000px) {
     
-    /* Featured project: drop the desktop hero and show its normal card instead
-       (rendered just above the grid, from the same macro). */
+    /* Swap the large card for a normal one */
     .hero-card {
         display: none;
     }
@@ -304,8 +273,7 @@
         padding-top: 150px;
     }
 
-    /* Keep the (centered) title clear of the right-pinned engine icon; long
-       titles wrap. */
+    /* Leave room for the engine icon */
     .game-card h1 {
         padding-left: 48px;
         padding-right: 48px;

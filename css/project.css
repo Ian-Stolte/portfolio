@@ -1,15 +1,13 @@
-/* ============================================================
-   PROJECT PAGE  —  cover, summary/info header, description,
-   accordions, inline media
-   ============================================================ */
+/* Project pages: cover, title, store button, Project Info, accordions, images */
 
 .cover-gif,
 video.game-image-large,
+video.game-image-full,
 video.game-image-small { display: block; }
 
 .cover-gif {
     width: 110%;
-    margin: -50px 0px 10px 0px;
+    margin: -50px 0px 0px;
     border-radius: 0px;
     border: none;
     background-color: var(--bg);
@@ -36,79 +34,77 @@ body:has(.game-page)::before {
     text-align: left;
 }
 
+/* Box around the title, summary and project info, same width as the cover */
+.game-intro {
+    box-sizing: border-box;
+    width: 110%;
+    background-color: var(--panel);
+    padding: 20px 25px;
+    margin: 5px 0px 15px;
+    border: 2px solid var(--border-panel);
+}
+
+.title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
 .game-page h1 {
     font-size: clamp(40px, 5vw, 60px);
+    line-height: 1;
     white-space: nowrap;
     overflow: visible;
-    margin-top: 0px;
+    /* Pushes the store button to the right edge */
+    margin: 8px auto 0px 0px;
+}
+
+.game-page h1.long-title {
+    font-size: clamp(30px, 5vw, 60px);
 }
 
 .game-summary {
     flex: 1;
     font-size: clamp(15px, 4.5vw, 19px);
-    margin-bottom: 30px;
+    line-height: 1.5;
+    margin: 18px 0px 25px;
     color: var(--text-muted);
-    margin-left: 5px;
+    font-style: italic;
 }
 
 .project-info {
-    position: relative;
-    overflow: hidden;
-    background-color: var(--panel);
-    margin: 20px 0px 0px 0px;
-    padding: 10px 15px 10px;
-    border: 2px solid var(--border-panel);
+    font-size: clamp(15px, 4.5vw, 19px);
 }
 
-.project-info h2 {
-    margin-top: 10px;
+.project-info p {
+    margin: 8px 0px 0px;
 }
 
 .itch-button {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    margin: 0px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
-    text-align: center;
+    gap: 7px;
     background-color: var(--itch-bg);
     border: 2px solid var(--itch-border);
     padding: 5px 10px;
     border-radius: var(--border-radius);
     font-size: 20px;
+    white-space: nowrap;
 }
 
-.itch-button-small {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    margin: 0px;
-    width: 50px;
-    text-align: center;
-    background-color: var(--itch-bg);
-    border: 2px solid var(--itch-border);
-    padding: 8px 5px 0px;
-    border-radius: var(--border-radius);
-}
-
-@media (min-width: 600px) {
-    .itch-button-small { display: none; }
-}
-
-@media (max-width: 600px) {
-    .itch-button { display: none; }
+.itch-button img {
+    width: 40px;
 }
 
 .itch-button:hover {
     background-color: var(--itch-border);
 }
 
-.itch-button a {
-    color: var(--text-bright);
-    text-decoration: none;
-    font-style: italic;
-    font-size: 21px;
+/* Icon only on phones */
+@media (max-width: 600px) {
+    .itch-button { padding: 5px; }
+    .itch-button span { display: none; }
 }
 
 @media (max-width: 1000px) {
@@ -117,10 +113,15 @@ body:has(.game-page)::before {
         border-radius: 0px;
         border: none;
     }
+
+    .game-intro {
+        width: 100vw;
+        padding: 15px;
+    }
 }
 
 
-/* ---- Description / key contributions ---- */
+/* ---- Page writing ---- */
 
 .desc {
     width: 100%;
@@ -135,11 +136,15 @@ body:has(.game-page)::before {
 
 .desc h2 {
     margin-top: -20px;
-    margin-bottom: -10px;
+    margin-bottom: 10px;
 }
 
 .desc p {
     margin: 0px 0px 30px 0px;
+}
+
+.desc figure {
+    margin: 0px;
 }
 
 .accordion-header {
@@ -176,11 +181,15 @@ body:has(.game-page)::before {
     margin: 0px 0px 0px 0px;
 }
 
-.accordion-panel div {
+.accordion-panel p + p {
+    margin-top: 1.6em;
+}
+
+.accordion-panel > div {
     margin: 15px 0px 10px 20px;
 }
 
-.github-link {
+.desc a {
     text-decoration: underline;
     font-size: 20px;
     color: var(--accent);
@@ -198,4 +207,39 @@ body:has(.game-page)::before {
     margin-left: -5px;
     margin-bottom: 10px;
     margin-top: 10px;
+}
+
+.game-image-full {
+    width: 100%;
+    margin: 10px 0px 10px -5px;
+}
+
+/* ---- Side-by-side images ---- */
+
+.image-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin: 10px 0px 30px;
+}
+
+.image-row figure {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.image-row .game-image-large,
+.image-row .game-image-full {
+    width: 100%;
+    margin: 0px;
+}
+
+/* Small images keep their own size */
+.image-row figure:has(.game-image-small) { flex: 0 1 auto; }
+.image-row:has(.game-image-small) { flex-wrap: wrap; }
+
+.accordion-panel .image-row { margin: 0px; }
+
+@media (max-width: 600px) {
+    .image-row { flex-direction: column; }
 }

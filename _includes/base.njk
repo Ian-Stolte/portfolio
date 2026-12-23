@@ -3,13 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {%- if noindex %}
+    <meta name="robots" content="noindex">
+    {%- endif %}
 
     <title>{{ title }}</title>
     {%- if description %}
     <meta name="description" content="{{ description }}">
     {%- endif %}
 
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/css/style.css">
+    {%- if extraStyles %}
+    <link rel="stylesheet" href="{{ extraStyles }}">
+    {%- endif %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
@@ -17,7 +23,7 @@
 
     {%- set ogTitleFinal = ogTitle or title %}
     {%- set ogDescFinal = ogDescription or description %}
-    {%- set ogImageFinal = site.url ~ (ogImage or site.ogImageDefault) %}
+    {%- set ogImageFinal = site.url ~ (ogImage or site.previewImage) %}
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ site.name }}">
     <meta property="og:title" content="{{ ogTitleFinal }}">
@@ -36,7 +42,7 @@
 
 <body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
 
-{% if header == "full" %}{% include "header-full.njk" %}{% else %}{% include "header-compact.njk" %}{% endif %}
+{% include "header.njk" %}
 
     <main>
 {{ content | safe }}

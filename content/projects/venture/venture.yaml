@@ -1,0 +1,81 @@
+name: Venture
+teamSize: 2
+length: 4 months
+engine: Unity (C#)
+
+role:
+  engineering: Co-Creator & Engineer
+  design: Co-Creator & Engineer
+
+links:
+  steam: https://store.steampowered.com/app/4757060/Venture/
+
+
+# ---- Where it appears ----
+
+# large, small, or hidden
+homepageCard: large
+
+# Position on the homepage, lowest first
+order: 1
+
+# live, placeholder (hidden from Google), or hidden (no card on the design homepage)
+designPage: live
+
+
+# ---- Descriptions ----
+
+# Shown on the homepage card
+cardTagline: Open-world survival + co-op climbing
+
+# Shown at the top of the project page
+pageSummary: >-
+  Two astronauts awaken on an alien planet. With only minutes of oxygen left,
+  they must work together to scale staggering cliffs, study strange lifeforms,
+  and search for a way home in this atmospheric co-op survival adventure.
+
+# Shown in Google results and link previews
+searchDescription:
+  engineering: >-
+    Two astronauts, minutes of oxygen, and staggering alien cliffs — an
+    atmospheric co-op survival adventure. Lead engineer on the climbing system,
+    networked multiplayer, and UI.
+  design: >-
+    Two astronauts, minutes of oxygen, and staggering alien cliffs — an
+    atmospheric co-op survival adventure. Lead engineer on the climbing system,
+    networked multiplayer, and UI.
+
+
+# ---- Sidebar beside the large homepage card ----
+
+sidebar:
+  engineering:
+    Multiplayer Networking: >-
+      Natively co-op, using Netcode for GameObjects and Steamworks Lobbies. All
+      gameplay logic written with server-authority checks and synchronization in
+      mind.
+
+    Physics-Based Climbing: >-
+      Snappy and responsive rope climbing core mechanic. Built to be easy to
+      learn but with enough skill to challenge repeat players. Works on any
+      surface in the game.
+
+    Profiling + Optimization: >-
+      Multiple hours of content across three distinct biomes. Used LODs and
+      optimization tools to keep the game running at 60+ FPS throughout wide
+      environment shots.
+
+  design:
+    Physics-Based Climbing: >-
+      Snappy and responsive rope climbing core mechanic. Built to be easy to
+      learn but with enough skill to challenge repeat players. Works on any
+      surface in the game.
+
+    Open World Progression: >-
+      Multiple hours of content across three distinct biomes. Environment progresses
+      in difficulty to challenge players as their skills improve; new lifeforms
+      add variety and new puzzles to each area.
+
+    Playtest Iteration: >-
+      Ran weekly playtests starting at the beginning of pre-production. Used player feedback
+      to iterate on project goals, tune climbing systems, and create accessible tutorialization. 

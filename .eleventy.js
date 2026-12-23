@@ -1,100 +1,105 @@
-const Image = require("@11ty/eleventy-img").default;
+const fs = require("fs");
+const yaml = require("js-yaml");
 
-const IMG_OPTS = {
-  formats: ["webp"],
-  outputDir: "_site/img/",
-  urlPath: "/img/",
-  sharpWebpOptions: { quality: 78 },
-};
+// Set to false to take the art page off the site
+const PUBLISH_ART = true;
 
-// "/images/art/x.png" -> "images/art/x.png" (path on disk, from project root)
-const toDiskPath = (src) => src.replace(/^\/+/, "");
+const PROJECTS = "content/projects";
 
-// -> [{ url, width, height }, ...] ascending by width (no upscaling past the source)
-async function optimize(src, widths) {
-  const meta = await Image(toDiskPath(src), { ...IMG_OPTS, widths });
-  return meta.webp;
+// "/content/projects/venture/design" -> { project: "venture", version: "design" }
+function parsePath(page) {
+  const [, project, version] = page?.filePathStem?.match(/^\/content\/projects\/([^/]+)\/([^/]+)$/) || [];
+  return project ? { project, version } : null;
 }
 
 module.exports = function (eleventyConfig) {
-  // Copy static assets straight through, unchanged, keeping their paths.
+  // ---- Content files ----
+
+  eleventyConfig.addDataExtension("yaml", (text) => yaml.load(text));
+  eleventyConfig.addGlobalData("site", () => yaml.load(fs.readFileSync("content/site.yaml", "utf8")));
+  eleventyConfig.addWatchTarget("content/site.yaml");
+
+  // ---- Files copied to the site as they are ----
+
   eleventyConfig.addPassthroughCopy("css");
   eleventyConfig.addPassthroughCopy("scripts");
   eleventyConfig.addPassthroughCopy("images");
-  eleventyConfig.addPassthroughCopy("style.css");
-  eleventyConfig.addPassthroughCopy("resume.pdf");
+  eleventyConfig.addPassthroughCopy({ "content/*.pdf": "/" });
+  for (const project of fs.readdirSync(PROJECTS)) {
+    eleventyConfig.addPassthroughCopy({ [`${PROJECTS}/${project}/media`]: `images/${project}` });
+  }
 
-  // Keep the (large) images tree out of the rebuild watcher. With input "."
-  // a _data/ edit otherwise races with the watch and rebuilds with an empty
-  // data dir. Images are still passthrough-copied and still live-reload.
-  eleventyConfig.watchIgnores.add("images/**");
+  // Watching the media folders can make a rebuild start before the data has loaded
+  for (const folder of ["images", "art/images", "archive", `${PROJECTS}/*/media`]) {
+    eleventyConfig.watchIgnores.add(`${folder}/**`);
+  }
 
-  // Keep the current flat URLs: /blue.html, not /blue/. (Served at /blue by
-  // vercel.json cleanUrls.)
-  eleventyConfig.addGlobalData("permalink", () => (data) =>
-    `${data.page.filePathStem}.html`
-  );
+  if (PUBLISH_ART) eleventyConfig.addPlugin(require("./art/art.config.js"));
+  else eleventyConfig.ignores.add("art/**");
 
-  // Project pages (tags: project), ordered by the `order` front-matter field.
-  // The homepage grid is built from this.
-  eleventyConfig.addCollection("projects", (c) =>
-    c.getFilteredByTag("project").sort((a, b) => (a.data.order || 99) - (b.data.order || 99))
-  );
+  // ---- Project pages ----
 
-  // Map an `engine:` string ("Unity", "Unreal 5 (C++)", ...) to its icon for
-  // the homepage title. Unrecognized engines get no icon.
+  // Pages without their own layout are project pages
+  eleventyConfig.addGlobalData("layout", "project.njk");
+
+  // content/projects/venture/design.md -> /design/venture
+  eleventyConfig.addGlobalData("permalink", () => (data) => {
+    const path = parsePath(data.page);
+    return path ? `/${path.version}/${path.project}.html` : `${data.page.filePathStem}.html`;
+  });
+
+  eleventyConfig.addGlobalData("eleventyComputed", {
+    project: (data) => parsePath(data.page)?.project,
+    version: (data) => parsePath(data.page)?.version || data.version,
+    noindex: (data) => parsePath(data.page)?.version === "design" && data.designPage !== "live",
+  });
+
+  // Each homepage only lists pages from its own version
+  function landing(collection, version) {
+    return collection.getAll()
+      .filter((p) => parsePath(p.page)?.version === version)
+      .filter((p) => version !== "design" || p.data.designPage !== "hidden")
+      .sort((a, b) => a.data.order - b.data.order);
+  }
+  eleventyConfig.addCollection("landing_engineering", (c) => landing(c, "engineering"));
+  eleventyConfig.addCollection("landing_design", (c) => landing(c, "design"));
+
   eleventyConfig.addFilter("engineIcon", (engine) => {
-    if (!engine) return null;
     if (/unreal/i.test(engine)) return { name: "Unreal", src: "/images/icons/Unreal.png" };
     if (/unity/i.test(engine)) return { name: "Unity", src: "/images/icons/Unity.png" };
     return null;
   });
 
-  // Gallery tiles: { id -> { src, srcset, w, h, full } }. Computed once per
-  // build and passed into the (sync) tile macro, since async filters don't
-  // run reliably inside Nunjucks macros.
-  eleventyConfig.addAsyncFilter("galleryImages", async (pieces) => {
-    const out = {};
-    for (const [id, p] of Object.entries(pieces)) {
-      if (p.hidden || p.video) continue;
-      const sizes = await optimize(p.src, [400, 800, 1200, 1600]);
-      const largest = sizes[sizes.length - 1];
-      out[id] = {
-        src: sizes[0].url,
-        srcset: sizes.map((s) => `${s.url} ${s.width}w`).join(", "),
-        w: largest.width,
-        h: largest.height,
-        full: largest.url,
-      };
-    }
-    return out;
+  // ---- Tags for project pages ----
+
+  // {% accordion "Title" %} ... {% endaccordion %}
+  eleventyConfig.addPairedShortcode("accordion", (content, title) =>
+    `<button class="accordion-header" aria-expanded="false">
+${title}<span>+</span></button>
+<div class="accordion-panel">
+<div>
+
+${content}
+
+</div>
+</div>`);
+
+  // {% image "file.png", "Description" %}, with an optional size: large (default), full, or small
+  eleventyConfig.addShortcode("image", function (file, alt = "", size = "large") {
+    const { project } = parsePath(this.page);
+    return `<figure><img src="/images/${project}/${file}" alt="${alt}" class="game-image-${size}"></figure>`;
   });
 
-  // Lightbox-only "process" shots: flat list, one large webp per image
-  // (videos pass through). scripts/art-gallery.js reads this as JSON.
-  eleventyConfig.addAsyncFilter("lightboxShots", async (pieces) => {
-    const out = [];
-    for (const [group, p] of Object.entries(pieces)) {
-      if (p.hidden || !p.process) continue;
-      for (const shot of p.process) {
-        if (shot.video) {
-          out.push({ group, src: shot.src, caption: shot.caption, video: true });
-        } else {
-          const [s] = (await optimize(shot.src, [1600])).slice(-1);
-          out.push({ group, src: s.url, caption: shot.caption, w: s.width, h: s.height });
-        }
-      }
-    }
-    return out;
+  // {% video "name" %} uses name.mp4 and name-poster.jpg, with the same optional sizes
+  eleventyConfig.addShortcode("video", function (name, size = "large") {
+    const src = `/images/${parsePath(this.page).project}/${name}`;
+    return `<figure><video autoplay loop muted playsinline class="game-image-${size}" poster="${src}-poster.jpg" preload="none"><source src="${src}.mp4" type="video/mp4"></video></figure>`;
   });
+
+  // {% row %} ... {% endrow %} puts images side by side
+  eleventyConfig.addPairedShortcode("row", (content) => `<div class="image-row">${content}</div>`);
 
   return {
-    dir: {
-      input: ".",
-      includes: "_includes",
-      data: "_data",
-      output: "_site",
-    },
     htmlTemplateEngine: "njk",
     markdownTemplateEngine: "njk",
   };

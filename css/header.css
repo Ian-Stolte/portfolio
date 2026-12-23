@@ -1,6 +1,4 @@
-/* ============================================================
-   HEADER  —  fixed top bar + mobile dropdown
-   ============================================================ */
+/* Top bar and dropdown menu */
 
 #header {
     position: fixed;
@@ -18,6 +16,9 @@
 #title-wrapper {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding-left: 22px;
 }
 
 #header-title a {
@@ -31,25 +32,11 @@
 #header-subtitle {
     font-size: 18px;
     margin-top: -5px;
-    margin-left: 30px;
+    margin-left: 8px;
 }
 
 #right-header {
     margin-left: auto;
-    display: flex;
-    align-items: center;
-}
-
-#horiz-divider {
-    width: 2px;
-    height: 60px;
-    margin: 0px 45px 0px 0px;
-    background-color: var(--text-bright);
-}
-
-#left-header {
-    margin-right: auto;
-    margin-left: 30px;
     display: flex;
     align-items: center;
 }
@@ -61,20 +48,28 @@
     margin-bottom: -10px;
 }
 
-.header-icon-big {
-    display: block;
-    width: var(--icon-lg);
-    margin-right: var(--icon-gap);
-    margin-bottom: -10px;
-}
-
 .header-icon-desc {
     padding-right: 50px;
     font-size: 15px;
 }
 
+/* Line up the LinkedIn icon with its label */
+a[href*="linkedin"] .header-icon { margin-left: 5px; }
 
-/* ---- Dropdown (shown only once the bar collapses) ---- */
+
+/* ---- Compact version, for project and art pages ---- */
+
+.compact #title-wrapper { padding-bottom: 5px; }
+
+.compact .header-icon { width: var(--icon-lg); }
+
+.compact a[href*="linkedin"] .header-icon {
+    margin-left: 0px;
+    margin-bottom: -7px;
+}
+
+
+/* ---- Dropdown ---- */
 
 #dropdown {
     display: none;
@@ -117,9 +112,8 @@
 #dropdown-menu a:hover { background: var(--bg); }
 
 
-/* ---- Collapse to hamburger below --bp-mid ---- */
+/* ---- Swap links for the dropdown on small screens ---- */
 @media (max-width: 1000px) {
     #dropdown { display: flex; }
-    #left-header,
     #right-header { display: none; }
 }

@@ -1,0 +1,47 @@
+name: BLUE
+teamSize: 30+
+length: 4 months
+engine: Unreal 5 (C++)
+
+role:
+  engineering: Systems Engineer
+  design: Weapons + Systems Designer
+
+links:
+  steam: https://store.steampowered.com/app/4681380/BLUE/
+
+
+# ---- Where it appears ----
+
+# large, small, or hidden
+homepageCard: small
+
+# Position on the homepage, lowest first
+order: 2
+
+# live, placeholder (hidden from Google), or hidden (no card on the design homepage)
+designPage: placeholder
+
+
+# ---- Descriptions ----
+
+# Shown on the homepage card
+cardTagline: Spaceship building and physics-based combat
+
+# Shown at the top of the project page
+pageSummary: >-
+  A multiplayer space engineering & combat game where you build complex ships,
+  bring them into an interactive, physics-based space arena, and adapt your
+  designs on the fly to outsmart your opponent.
+
+# Shown in Google results and link previews
+searchDescription:
+  engineering: >-
+    A 30-person multiplayer space engineering & combat game in Unreal 5. I built
+    the materials and energy systems, designed the weapons, and bridged the
+    design and engineering teams.
+  # TODO: placeholder, same as engineering
+  design: >-
+    A 30-person multiplayer space engineering & combat game in Unreal 5. I built
+    the materials and energy systems, designed the weapons, and bridged the
+    design and engineering teams.

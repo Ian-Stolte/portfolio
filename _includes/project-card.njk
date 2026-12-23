@@ -1,19 +1,16 @@
-{#- The standard project card used across the homepage: once per project in the
-    grid, and again (hidden on desktop) as the single-column stand-in for the
-    featured project's hero. Driven entirely by the project's front matter. -#}
-{%- macro projectCard(p) -%}
+{#- A project's card on the homepage -#}
+{%- macro projectCard(p, version) -%}
 {%- set engine = p.data.engine | engineIcon -%}
             <div class="game-card">
-                <a href="/{{ p.fileSlug }}">
-                    <img src="{{ p.data.cover }}" alt="{{ p.data.name }} cover">
-                    <!--<div class="image-label">{{ p.data.homeLabel }}</div>-->
+                <a href="{{ p.url | replace('.html', '') }}">
+                    <img src="/images/{{ p.data.project }}/cover.png" alt="{{ p.data.name }} cover">
                 </a>
                 <div class="game-card-bg">
                     <h1>{{ p.data.name }}{% if engine %}<img class="engine-icon" src="{{ engine.src }}" alt="Built in {{ engine.name }}">{% endif %}</h1>
-                    <p><i>{{ p.data.tagline }}</i></p>
+                    <p><i>{{ p.data.cardTagline }}</i></p>
                     <div class="game-card-details" style="margin-top: 20px;">
+                        <p><b>Role</b>: {{ p.data.role[version] }}</p>
                         <p><b>Team Size</b>: {{ p.data.teamSize }}</p>
-                        <p><b>{{ "Roles" if p.data.roles.length > 1 else "Role" }}</b>: {{ p.data.roles | join(", ") }}</p>
                     </div>
                 </div>
             </div>

@@ -1,0 +1,48 @@
+name: The Magician
+teamSize: 2
+length: 1 month (prototyped in a 48-hour game jam)
+engine: Unity
+
+role:
+  engineering: Lead Engineer
+  # TODO: placeholder, same as engineering
+  design: Lead Engineer
+
+links:
+  itch: https://ember44.itch.io/the-magician
+
+
+# ---- Where it appears ----
+
+# large, small, or hidden
+homepageCard: hidden
+
+# Position on the homepage, lowest first
+order: 5
+
+# live, placeholder (hidden from Google), or hidden (no card on the design homepage)
+designPage: hidden
+
+
+# ---- Descriptions ----
+
+# Shown on the homepage card
+cardTagline: Roguelike with trick-shot bubble combat.
+
+# Shown at the top of the project page
+pageSummary: >-
+  Play as The Magician, a disciple of the darkest school of magic: bubbles. Turn
+  enemies into trick shots in unique, physics-based combat and explore an
+  infinite series of procedural levels.
+
+# Shown in Google results and link previews
+searchDescription:
+  engineering: >-
+    A roguelike of physics-based bubble combat across infinite procedural
+    levels. Lead engineer — runtime level generation and a full mobile input/UI
+    rebuild.
+  # TODO: placeholder, same as engineering
+  design: >-
+    A roguelike of physics-based bubble combat across infinite procedural
+    levels. Lead engineer — runtime level generation and a full mobile input/UI
+    rebuild.

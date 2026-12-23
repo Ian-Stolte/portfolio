@@ -1,0 +1,49 @@
+name: Flower Defense
+teamSize: 2
+length: 3 months
+engine: Unreal 5 (Blueprints/C++)
+
+role:
+  engineering: Technical Designer
+  # TODO: placeholder, same as engineering
+  design: Technical Designer
+
+links:
+  itch: https://ember44.itch.io/flower-defense
+
+
+# ---- Where it appears ----
+
+# large, small, or hidden
+homepageCard: small
+
+# Position on the homepage, lowest first
+order: 4
+
+# live, placeholder (hidden from Google), or hidden (no card on the design homepage)
+designPage: placeholder
+
+
+# ---- Descriptions ----
+
+# Shown on the homepage card
+cardTagline: 3D tower defense meets gardening sim
+
+# Shown at the top of the project page
+pageSummary: >-
+  Grow plants instead of weapons in a 3D tower defense where the environment
+  directly affects your success. Find the perfect spot for each type of plant,
+  balancing elevation, water, unique abilities, and distance from the invading
+  robot army!
+
+# Shown in Google results and link previews
+searchDescription:
+  engineering: >-
+    A 3D tower defense where you grow plants instead of weapons and the terrain
+    decides your success. Lead designer and engineer on a two-person team —
+    abilities, balance, UI, interactive audio, and 3D art.
+  # TODO: placeholder, same as engineering
+  design: >-
+    A 3D tower defense where you grow plants instead of weapons and the terrain
+    decides your success. Lead designer and engineer on a two-person team —
+    abilities, balance, UI, interactive audio, and 3D art.

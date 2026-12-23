@@ -1,6 +1,4 @@
-/* ============================================================
-   BASE  —  document defaults shared by every page
-   ============================================================ */
+/* Styles shared by every page */
 
 body {
     margin: auto;
@@ -12,11 +10,11 @@ body {
 }
 
 body.has-bg {
-    background-image: url("../images/BG Texture.jpg");
-    background-size: cover;          /* fill entire screen   */
+    background-image: url("../images/background.jpg");
+    background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-attachment: fixed;    /* stays put on scroll  */
+    background-attachment: fixed;
 }
 
 h1 {
@@ -54,7 +52,7 @@ a:hover { opacity: 0.7; }
 }
 
 
-/* ---- Page load-in ----  */
+/* ---- Fade in on page load ---- */
 @keyframes curtain-fade {
     from { opacity: 1; }
     to   { opacity: 0; }

@@ -1,0 +1,72 @@
+name: Ian Stolte
+url: https://www.ianstolte.com
+
+# Image shown in link previews for pages without their own
+previewImage: /images/venture/cover.png
+
+# Icons are in images/icons
+headerLinks:
+  - name: LinkedIn
+    icon: Linkedin.png
+    url: https://www.linkedin.com/in/ianstolte/
+
+  - name: Resumé
+    icon: Resume.png
+    url:
+      engineering: /resume.pdf
+      design: /resume-design.pdf
+
+
+# ---- Engineering version ----
+
+engineering:
+  # Shown under your name in the header, and in the homepage's browser tab
+  jobTitle: Gameplay Engineer
+  homepageUrl: /
+
+  # Shown in Google results and link previews
+  searchDescription: >-
+    Gameplay engineer at USC focused on character action and player systems.
+    Building strong game feel in Unity and Unreal.
+
+  # A blank line starts a new paragraph
+  aboutMe: >-
+    Hey! I'm Ian, a gameplay engineer currently studying at USC, with a focus on
+    character action and player-facing systems.
+
+    I love working at the boundary of game feel and engineering: building
+    responsive movement, punchy combat systems, and abilities that encourage
+    player creativity. I'm fascinated by the technical process of turning
+    subjective goals like "responsive," "expressive," or "satisfying" into
+    concrete, polished mechanics.
+
+    Outside of programming, I also draw and 3D model characters, which gives me a
+    unique perspective on how animation, silhouette, and visual feedback shape
+    game feel.
+
+
+# ---- Design version ----
+
+design:
+  jobTitle: Technical Designer
+  homepageUrl: /design
+
+  # TODO: placeholder wording
+  searchDescription: >-
+    Game design portfolio of Ian Stolte: design process, systems, and prototypes
+    across Unity and Unreal.
+
+  # TODO: placeholder, same as engineering
+  aboutMe: >-
+    Hey! I'm Ian, a gameplay engineer currently studying at USC, with a focus on
+    character action and player-facing systems.
+
+    I love working at the boundary of game feel and engineering: building
+    responsive movement, punchy combat systems, and abilities that encourage
+    player creativity. I'm fascinated by the technical process of turning
+    subjective goals like "responsive," "expressive," or "satisfying" into
+    concrete, polished mechanics.
+
+    Outside of programming, I also draw and 3D model characters, which gives me a
+    unique perspective on how animation, silhouette, and visual feedback shape
+    game feel.
