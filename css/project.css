@@ -139,6 +139,12 @@ body:has(.game-page)::before {
     margin-bottom: 10px;
 }
 
+.desc h3 {
+    font-size: 28px;
+    line-height: 1.3;
+    margin: 45px 0px 15px;
+}
+
 .desc p {
     margin: 0px 0px 30px 0px;
 }
@@ -214,32 +220,169 @@ body:has(.game-page)::before {
     margin: 10px 0px 10px -5px;
 }
 
+.desc .caption {
+    font-size: 17px;
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+/* Half a line of text */
+.gap { height: 0.8em; }
+
+/* ---- Case study boxes ---- */
+
+.box {
+    /* Any title without its own color below is gray */
+    --box-color: var(--border);
+    background-color: color-mix(in srgb, var(--box-color) 12%, var(--panel));
+    border: 2px solid color-mix(in srgb, var(--box-color) 45%, var(--panel));
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.box-goal       { --box-color: var(--box-goal); }
+.box-problem    { --box-color: var(--box-problem); }
+.box-iteration  { --box-color: var(--box-iteration); }
+.box-result     { --box-color: var(--box-result); }
+
+.box h4 {
+    color: var(--box-color);
+    font-size: 20px;
+    margin: 0px 0px 5px;
+}
+
+.box p {
+    margin: 0px;
+}
+
+.box p + p {
+    margin-top: 1.6em;
+}
+
+.box ul {
+    margin: 0px;
+    padding-left: 25px;
+}
+
+.box li:last-child {
+    margin-bottom: 0px;
+}
+
+/* Goals are quotes, with oversized marks added here instead of typed */
+.box-goal p {
+    font-size: clamp(18px, 4.5vw, 21px);
+    line-height: 1.5;
+    /* Space between the quote marks and the text */
+    --quote-gap: 6px;
+    padding-left: calc(1.1em + var(--quote-gap));
+}
+
+.box-goal p::before,
+.box-goal p::after {
+    color: var(--text-bright);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.5em;
+    /* Lines the marks up with the text without making the line taller */
+    line-height: 0;
+    vertical-align: -0.4em;
+}
+
+.box-goal p::before {
+    content: "\201C";
+    display: inline-block;
+    width: 0.44em;
+    margin-left: calc(-0.44em - var(--quote-gap));
+    margin-right: var(--quote-gap);
+}
+
+.box-goal p::after {
+    content: "\201D";
+    margin-left: var(--quote-gap);
+}
+
+/* Keeps images inside the box */
+.box figure > * {
+    max-width: 100%;
+    margin-left: 0px;
+}
+
+/* ---- Takeaway ---- */
+
+/* Fills the bottom of its box with a stronger tint of the same color */
+.takeaway {
+    display: flex;
+    gap: 10px;
+    background-color: color-mix(in srgb, var(--box-color) 28%, var(--panel));
+    border-top: 2px solid color-mix(in srgb, var(--box-color) 45%, var(--panel));
+    margin: 18px -20px -15px;
+    padding: 15px 20px 15px 15px;
+}
+
+/* Arrow pointing from the result to the text */
+.takeaway svg {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: var(--text-muted);
+    stroke-width: 2;
+}
+
+.takeaway h4 {
+    color: var(--text-muted);
+    font-size: 17Dopx;
+    font-weight: normal;
+    margin: 0px;
+}
+
+.takeaway p {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0px;
+}
+
+@media (max-width: 600px) {
+    .takeaway {
+        gap: 10px;
+        padding-left: 20px;
+    }
+}
+
 /* ---- Side-by-side images ---- */
 
 .image-row {
     display: flex;
     gap: 20px;
     align-items: flex-start;
-    margin: 10px 0px 30px;
+    margin: 20px 0px 30px;
 }
 
+/* Captions sit right below the images */
+.image-row:has(+ .caption) { margin-bottom: 3px; }
+
+.accordion-panel .image-row { margin: 10px 0px 0px; }
+
+/* Wider images get more of the row, which makes the heights match */
 .image-row figure {
-    flex: 1 1 0;
+    flex: var(--ratio) 1 0;
     min-width: 0;
 }
 
-.image-row .game-image-large,
-.image-row .game-image-full {
+.image-row figure > * {
+    display: block;
     width: 100%;
     margin: 0px;
 }
 
-/* Small images keep their own size */
-.image-row figure:has(.game-image-small) { flex: 0 1 auto; }
-.image-row:has(.game-image-small) { flex-wrap: wrap; }
-
-.accordion-panel .image-row { margin: 0px; }
+/* Two small images don't fill the whole row */
+.image-row:has(.game-image-small):not(:has(> :nth-child(3))) { max-width: 820px; }
 
 @media (max-width: 600px) {
     .image-row { flex-direction: column; }
+
+    .image-row figure {
+        flex: none;
+        width: 100%;
+    }
 }
